@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Financial Wellness Worksheet</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital@0;1&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #fbf7ef;
+      --ink: #123c2f;
+      --muted: #6a8a7a;
+      --accent: #d9cbbf;
+      --card-border: rgba(18,60,47,0.08);
+      --max-width: 1100px;
+      --page-pad: 28px;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: "Lora", serif;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .page {
+      max-width: var(--max-width);
+      margin: 36px auto;
+      background: transparent;
+      padding: 28px;
+      box-sizing: border-box;
+    }
+
+    /* Header */
+    .header {
+      display:flex;
+      align-items:center;
+      gap:16px;
+      margin-bottom: 6px;
+    }
+
+    .leaf {
+      width:56px;
+      height:56px;
+      flex:0 0 56px;
+    }
+
+    .title {
+      font-family: "Playfair Display", serif;
+      font-size: 44px;
+      line-height: 1;
+      font-weight: 700;
+      color: var(--ink);
+      margin:0;
+    }
+
+    .subtitle {
+      margin:6px 0 22px 72px;
+      font-style: italic;
+      color: var(--muted);
+      font-size:20px;
+    }
+
+    hr.div {
+      border: none;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(18,60,47,0.02), rgba(18,60,47,0.06));
+      margin: 10px 0 28px 0;
+    }
+
+    /* Layout */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 32px;
+    }
+
+    /* Left column content */
+    section {
+      padding-right: 6px;
+    }
+
+    h2.section-title {
+      font-family: "Playfair Display", serif;
+      font-size: 32px;
+      margin: 4px 0 10px 0;
+      color: var(--ink);
+    }
+
+    p.lead {
+      color: var(--muted);
+      margin-top:0;
+      margin-bottom:16px;
+    }
+
+    /* Form list */
+    .dime-list {
+      list-style:none;
+      padding:0;
+      margin:8px 0 18px 0;
+    }
+
+    .dime-item {
+      margin: 14px 0;
+      font-size:18px;
+    }
+
+    .dime-item label {
+      display:block;
+      font-weight:600;
+      margin-bottom:6px;
+      color: var(--ink);
+    }
+
+    .dime-item .explain {
+      font-weight:400;
+      color:var(--muted);
+      font-size:15px;
+      margin-bottom:6px;
+    }
+
+    input[type="text"], input[type="number"], textarea {
+      width:100%;
+      box-sizing:border-box;
+      padding:10px 12px;
+      border:1px solid rgba(18,60,47,0.12);
+      background: rgba(255,255,255,0.85);
+      border-radius:4px;
+      font-family: inherit;
+      font-size:16px;
+      color:var(--ink);
+    }
+
+    textarea { min-height:64px; resize:vertical; }
+
+    .total-line {
+      margin-top:8px;
+      font-weight:700;
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+
+    .total-line input {
+      max-width: 320px;
+      font-size:18px;
+      padding:10px 12px;
+    }
+
+    /* Right card */
+    .card {
+      background: rgba(255,255,255,0.85);
+      border-radius: 10px;
+      padding: 26px;
+      box-shadow: 0 2px 0 rgba(0,0,0,0.02);
+      border: 1px solid var(--card-border);
+    }
+
+    .card h3 {
+      margin:0 0 8px 0;
+      font-family: "Playfair Display", serif;
+      font-size:22px;
+      text-align:center;
+    }
+
+    .muted-center {
+      text-align:center;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom:18px;
+      font-size:14px;
+    }
+
+    .big-number {
+      text-align:center;
+      font-size:22px;
+      font-weight:700;
+      margin-top:12px;
+    }
+
+    .note {
+      color:var(--muted);
+      font-size:15px;
+      margin-top:16px;
+      line-height:1.6;
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+    }
+
+    .note svg { flex:0 0 20px; margin-top:4px; color:var(--muted); }
+
+    /* FI section */
+    .divider {
+      border-top:1px solid rgba(18,60,47,0.06);
+      margin: 22px 0;
+    }
+
+    .fi {
+      margin-top: 12px;
+    }
+
+    .fi .step {
+      margin: 12px 0;
+    }
+
+    .fi .hint {
+      color:var(--muted);
+      font-size:14px;
+      margin-bottom:8px;
+    }
+
+    .fi .mini {
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+      align-items:center;
+    }
+
+    .small-card {
+      background: rgba(255,255,255,0.92);
+      border-radius: 10px;
+      padding: 18px;
+      border:1px solid var(--card-border);
+      font-size:14px;
+      color:var(--muted);
+      line-height:1.5;
+    }
+
+    .small-card h4 {
+      margin:0 0 8px 0;
+      color:var(--ink);
+      font-family: "Playfair Display", serif;
+      font-size:16px;
+      text-align:left;
+    }
+
+    /* Footer tiny note */
+    .foot-note {
+      color: var(--muted);
+      font-size:13px;
+      margin-top: 18px;
+    }
+
+    /* Responsive */
+    @media (max-width: 920px){
+      .grid { grid-template-columns: 1fr; }
+      .subtitle { margin-left:0; text-align:left; }
+      .header { gap:12px; }
+      .title { font-size:36px; }
+      .leaf { width:48px; height:48px; }
+    }
+
+    @media (max-width:480px){
+      .title { font-size:28px; }
+      .subtitle { font-size:16px; color:var(--muted); }
+      .card { padding:18px; }
+    }
+
+    /* small helper for inline labels */
+    .inline-row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+    .inline-row input[type="number"] { width:140px; }
+  </style>
+</head>
+<body>
+  <main class="page" role="main" aria-labelledby="main-title">
+    <header>
+      <div class="header" aria-hidden="false">
+        <!-- Decorative leaf SVG -->
+        <svg class="leaf" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g fill="#7DA382">
+            <path d="M15 46c6-14 25-26 33-30-6 12-8 26-4 34C31 60 16 51 15 46z"/>
+            <path d="M12 22c10-6 20-8 28-8-9 6-15 13-18 22C14 36 10 27 12 22z"/>
+          </g>
+        </svg>
+
+        <div>
+          <h1 id="main-title" class="title">Financial Wellness Worksheet</h1>
+          <div class="subtitle">Balancing money, mind &amp; life</div>
+        </div>
+      </div>
+
+      <hr class="div" />
+    </header>
+
+    <div class="grid" role="region" aria-label="Worksheet content">
+      <!-- LEFT: DIME method -->
+      <section aria-labelledby="dime-title">
+        <h2 id="dime-title" class="section-title">1. The DIME Method</h2>
+        <p class="lead">Use this formula to estimate how much life insurance coverage you may need.</p>
+
+        <form id="dime-form" onsubmit="return false;">
+          <ul class="dime-list">
+            <li class="dime-item">
+              <label for="debt">D — Debt (credit cards, loans)</label>
+              <div class="explain">Enter total outstanding debt</div>
+              <input id="debt" name="debt" type="number" placeholder="$0.00" step="0.01" />
+            </li>
+
+            <li class="dime-item">
+              <label for="income">I — Income (years of income to replace × annual income)</label>
+              <div class="explain">Enter number of years and annual income</div>
+              <div class="inline-row">
+                <input id="years" name="years" type="number" placeholder="Years (e.g. 5)" min="0" />
+                <input id="annual" name="annual" type="number" placeholder="Annual income $0.00" step="0.01" />
+              </div>
+            </li>
+
+            <li class="dime-item">
+              <label for="mortgage">M — Mortgage / Rent (balance or payoff amount)</label>
+              <div class="explain">Outstanding mortgage, rent obligations, or payoff amounts</div>
+              <input id="mortgage" name="mortgage" type="number" placeholder="$0.00" step="0.01" />
+            </li>
+
+            <li class="dime-item">
+              <label for="education">E — Education (future costs for children or continuing education)</label>
+              <div class="explain">Estimated future education costs</div>
+              <input id="education" name="education" type="number" placeholder="$0.00" step="0.01" />
+            </li>
+          </ul>
+
+          <div class="total-line">
+            <div>
+              <label for="totalCoverage">Total Coverage Needed = D + I + M + E =</label>
+              <input id="totalCoverage" name="totalCoverage" type="number" placeholder="$0.00" step="0.01" />
+            </div>
+
+            <div style="margin-left:auto;">
+              <button type="button" onclick="calculateDime()">Calculate</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="divider" aria-hidden="true"></div>
+
+        <!-- FINANCIAL INDEPENDENCE SECTION -->
+        <div class="fi" aria-labelledby="fi-title">
+          <h2 id="fi-title" class="section-title">2. Your Financial Independence (FI) Number</h2>
+          <p class="lead">Your FI Number is how much you need invested to cover your lifestyle without working.</p>
+
+          <div class="step">
+            <h3 style="font-weight:600; font-size:18px; margin:0 0 6px 0;">Step 1 — Annual Living Expenses</h3>
+            <div class="hint">Include housing, food, healthcare, transportation, lifestyle, self-care, etc.</div>
+            <div class="inline-row" style="margin-bottom:10px;">
+              <label for="livingTotal" style="min-width:80px;">Total = $</label>
+              <input id="livingTotal" name="livingTotal" type="number" placeholder="0.00" step="0.01" />
+            </div>
+
+            <div class="hint">Step 2 — Multiply by 25 (the 25× Rule)</div>
+            <div class="inline-row" style="align-items:center; margin-top:8px;">
+              <label for="fiNumber" style="min-width:80px;">FI Number = $</label>
+              <input id="fiNumber" name="fiNumber" type="number" placeholder="0.00" step="0.01" />
+              <span style="font-size:16px; color:var(--muted);">× 25 = $</span>
+              <input id="fiResult" name="fiResult" type="number" placeholder="$0.00" step="0.01" readonly />
+              <button type="button" onclick="calculateFI()" style="margin-left:8px;">Calculate</button>
+            </div>
+
+            <p class="foot-note">Financial wellness is self-care. Just like healthy food and relaxation, mindful money habits build peace and freedom.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: Card & tips -->
+      <aside aria-label="Side panel" class="card" role="complementary">
+        <h3>Potential Annual<br/>Passive Income</h3>
+        <div class="muted-center">(without touching the principal)</div>
+
+        <div style="text-align:center; margin-top:6px;">
+          <div style="font-size:16px; color:var(--muted);">Total Coverage Needed × 10%</div>
+          <div class="big-number"> <label for="passiveRate" style="display:none;">Passive</label>
+            <input id="passiveRate" type="number" placeholder="$0.00" step="0.01" style="border:none; font-size:20px; text-align:center; font-weight:700; background:transparent; width:100%;" />
+          </div>
+        </div>
+
+        <div class="note">
+          <!-- small pin icon -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L15 7L20 9L15 11L12 16L9 11L4 9L9 7L12 2Z" stroke="#6a8a7a" stroke-width="0.6" fill="#f6f3ee"/>
+          </svg>
+
+          <div>This illustrates how the right life insurance plan can provide ongoing income for your loved ones while preserving the original benefit.</div>
+        </div>
+
+        <div style="height:14px;"></div>
+
+        <div class="small-card" aria-hidden="false">
+          <h4>What is the 25 × Rule?</h4>
+          <p style="margin:0 0 6px 0;">The 25× Rule comes from the 4% safe withdrawal guideline:</p>
+          <ul style="margin:6px 0 0 18px; color:var(--muted);">
+            <li>If you invest your FI Number, you can safely withdraw 4% per year to cover your expenses without running out of money.</li>
+            <li style="margin-top:6px;">Example: $1,000,000 × 4% = $40,000/year — covers annual expenses.</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <!-- optional small script: calculations -->
+    <script>
+      function parseNum(id){
+        const el = document.getElementById(id);
+        if(!el) return 0;
+        const v = parseFloat(el.value);
+        return isFinite(v) ? v : 0;
+      }
+
+      function calculateDime(){
+        const debt = parseNum('debt');
+        const years = parseNum('years');
+        const annual = parseNum('annual');
+        const mortgage = parseNum('mortgage');
+        const education = parseNum('education');
+
+        const incomeReplacement = years * annual;
+        const total = debt + incomeReplacement + mortgage + education;
+        document.getElementById('totalCoverage').value = total ? total.toFixed(2) : '';
+        // also update passive estimate at 10%
+        const passive = total * 0.10;
+        document.getElementById('passiveRate').value = passive ? passive.toFixed(2) : '';
+      }
+
+      function calculateFI(){
+        const living = parseNum('livingTotal');
+        // if FI Number input manually given, use it; otherwise derive from living
+        const fiManual = parseNum('fiNumber');
+        const base = fiManual || living;
+        const result = base * 25;
+        document.getElementById('fiResult').value = result ? result.toFixed(2) : '';
+      }
+
+      // auto recalc when keying
+      ['debt','years','annual','mortgage','education'].forEach(id=>{
+        const el = document.getElementById(id);
+        if(el) el.addEventListener('input', calculateDime);
+      });
+
+      ['livingTotal','fiNumber'].forEach(id=>{
+        const el = document.getElementById(id);
+        if(el) el.addEventListener('input', calculateFI);
+      });
+    </script>
+
+  </main>
+</body>
+</html>
